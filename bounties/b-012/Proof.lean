@@ -7,7 +7,7 @@ theorem Foundra.SpendQuota.entrypoint_reserve_signed_by_stored_authority (input 
     (initialized : state.readU64 (AccountView.dataPtr (Input.firstAccount input)) = 1)
     (accepted : SolanaM.runEntry (entrypoint input) state = (0, result)) :
     state.readU8 (authority + ABI.accIsSignerOffset) ≠ 0 ∧
-      readPubkey state (Input.firstAccount input + ABI.accDataOffset + authorityOffset) =
+      readPubkey state (AccountView.dataPtr (Input.firstAccount input) + authorityOffset) =
         readPubkey state (AccountView.keyPtr authority) := by
   -- parse2 characterization when count = 2
   have hparse : ∀ (after1 : Ptr),
